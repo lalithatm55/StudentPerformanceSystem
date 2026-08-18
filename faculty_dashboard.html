@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .welcome h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f4f7fb;
+        }
+
+        .marks {
+            font-weight: bold;
+        }
+
+        .button-area {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .add-button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .add-button:hover {
+            background: #172554;
+        }
+
+        .logout {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 12px 25px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .logout:hover {
+            background: #172554;
+        }
+
+        .no-data {
+            padding: 15px;
+            color: #666;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>Student Performance Management System</h1>
+
+    <p>Faculty Dashboard 👩‍🏫</p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- Welcome -->
+
+    <div class="welcome">
+
+        <h2>Welcome, Faculty!</h2>
+
+        <p>
+            Monitor student information, attendance and academic performance.
+        </p>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>👨‍🎓 Total Students</h3>
+
+            <div class="stat-value">
+                {{ students|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>📊 Total Marks Records</h3>
+
+            <div class="stat-value">
+                {{ marks|length }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Student Information -->
+
+    <div class="card">
+
+        <h2>👨‍🎓 Student Information</h2>
+        <form method="GET" action="/faculty"
+      style="display: flex; gap: 10px; margin-bottom: 20px;">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search student by name..."
+        style="
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        "
+    >
+
+    <button
+        type="submit"
+        style="
+            padding: 12px 22px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        "
+    >
+        🔍 Search
+    </button>
+
+    <a
+        href="/faculty"
+        style="
+            padding: 12px 22px;
+            background: #64748b;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        "
+    >
+        Clear
+    </a>
+
+</form>
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Attendance</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+                        {{ student["name"] }}
+                    </td>
+
+                    <td>
+                        {{ student["email"] }}
+                    </td>
+
+                    <td>
+                        {{ student["department"] }}
+                    </td>
+
+                    <td>
+                        {{ student["semester"] }}
+                    </td>
+
+                    <td>
+                        {{ student["attendance"] }}%
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="no-data">
+            No students available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Student Marks -->
+
+    <div class="card">
+
+        <div class="button-area">
+
+            <a href="/add_marks"
+               class="add-button">
+
+                ➕ Add Marks
+
+            </a>
+
+        </div>
+
+
+        <h2>📊 Student Marks</h2>
+
+        {% if marks %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for mark in marks %}
+
+                <tr>
+
+                    <td>
+                        {{ mark["student_name"] }}
+                    </td>
+
+                    <td>
+                        {{ mark["subject"] }}
+                    </td>
+
+                    <td class="marks">
+                        {{ mark["marks"] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="no-data">
+            No marks available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <a class="logout" href="/logout">
+        Logout
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

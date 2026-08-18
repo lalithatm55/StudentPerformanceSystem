@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .welcome h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .marks-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .marks-section h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f4f7fb;
+        }
+
+        .marks-value {
+            font-weight: bold;
+        }
+
+        .no-marks {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .logout {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #1e3a8a;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .logout:hover {
+            background: #172554;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>Student Performance Management System</h1>
+
+    <p>Student Dashboard</p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- Welcome Section -->
+
+    <div class="welcome">
+
+        <h2>
+            Welcome, {{ student_name }}! 👨‍🎓
+        </h2>
+
+        <p>
+            View your academic performance and attendance.
+        </p>
+
+    </div>
+
+
+    <!-- Performance Cards -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>📊 Average Marks</h3>
+
+            <div class="value">
+                {{ average_marks }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>📅 Attendance</h3>
+
+            <div class="value">
+                {{ attendance }}%
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🏆 Performance</h3>
+
+            <div class="value">
+                {{ performance }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Subject-wise Marks -->
+
+    <div class="marks-section">
+
+        <h2>📚 Subject-wise Marks</h2>
+
+
+        {% if marks %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Marks</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for mark in marks %}
+
+                <tr>
+
+                    <td>
+                        {{ mark["subject"] }}
+                    </td>
+
+                    <td class="marks-value">
+                        {{ mark["marks"] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="no-marks">
+
+            No marks have been added yet.
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- Logout -->
+
+    <a class="logout" href="/">
+        Logout
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>
